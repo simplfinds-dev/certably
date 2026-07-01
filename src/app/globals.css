@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/*
+  Certably design system.
+  A dark-first, premium SaaS aesthetic: deep slate background, a confident
+  emerald accent (trust / "pass"), generous radii and soft shadows.
+*/
+
+@theme {
+  --color-bg: #0a0f1a;
+  --color-bg-elev: #0f1626;
+  --color-surface: #131c2e;
+  --color-border: #1f2b42;
+  --color-muted: #8593ad;
+  --color-fg: #eef2f9;
+
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-300: #6ee7b7;
+  --color-brand-400: #34d399;
+  --color-brand-500: #10b981;
+  --color-brand-600: #059669;
+  --color-brand-700: #047857;
+
+  --color-critical: #f43f5e;
+  --color-serious: #fb923c;
+  --color-moderate: #facc15;
+  --color-minor: #38bdf8;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ambient gradient glow used behind the hero. */
+.glow {
+  background:
+    radial-gradient(60% 60% at 50% 0%, rgba(16, 185, 129, 0.18) 0%, rgba(16, 185, 129, 0) 70%),
+    radial-gradient(40% 40% at 80% 20%, rgba(56, 189, 248, 0.12) 0%, rgba(56, 189, 248, 0) 70%);
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+}
+
+/* Subtle grid texture for section backgrounds. */
+.grid-texture {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.06),
+    transparent
+  );
+  animation: shimmer 1.6s infinite;
+}
